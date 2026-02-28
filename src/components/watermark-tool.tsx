@@ -45,7 +45,8 @@ export function WatermarkTool() {
           description: "Invisible watermark embedded successfully.",
         });
       } catch (error: any) {
-        const errorMessage = error instanceof Error ? error.message : "An unexpected error occurred.";
+        // Capture specific failure type from error object if available
+        const errorMessage = error?.message || "An unexpected error occurred while embedding the watermark.";
         toast({
           title: "Watermarking Failed",
           description: errorMessage,
