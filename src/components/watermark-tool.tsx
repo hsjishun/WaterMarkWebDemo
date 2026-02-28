@@ -44,10 +44,11 @@ export function WatermarkTool() {
           title: "Success",
           description: "Invisible watermark embedded successfully.",
         });
-      } catch (error) {
+      } catch (error: any) {
+        const errorMessage = error instanceof Error ? error.message : "An unexpected error occurred.";
         toast({
-          title: "Error",
-          description: "Failed to embed watermark. Please try again.",
+          title: "Watermarking Failed",
+          description: errorMessage,
           variant: "destructive",
         });
       }
