@@ -45,7 +45,6 @@ export function WatermarkTool() {
           description: "Invisible watermark embedded successfully.",
         });
       } catch (error: any) {
-        // Capture specific failure type from error object if available
         const errorMessage = error?.message || "An unexpected error occurred while embedding the watermark.";
         toast({
           title: "Watermarking Failed",
@@ -83,8 +82,20 @@ export function WatermarkTool() {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-      {/* Left Column: Input */}
-      <Card className="bg-card/30 border-white/5 overflow-hidden group">
+      {/* Left Column: Input (Special Effect moved here) */}
+      <Card className={cn(
+        "bg-card/30 border-white/5 relative overflow-hidden group transition-all duration-500",
+        isPending && "watermark-glow"
+      )}>
+        {/* Loading Overlay */}
+        {isPending && (
+          <div className="absolute inset-0 z-10 bg-background/40 backdrop-blur-[2px] rounded-lg flex flex-col items-center justify-center pointer-events-none overflow-hidden">
+            <div className="absolute inset-x-0 h-24 bg-gradient-to-b from-transparent via-accent/20 to-transparent animate-scan"></div>
+            <Sparkles className="w-12 h-12 text-accent animate-pulse mb-4" />
+            <p className="text-accent font-medium tracking-widest text-sm uppercase">Processing</p>
+          </div>
+        )}
+
         <CardHeader className="flex flex-row items-center justify-between pb-4">
           <div>
             <CardTitle className="flex items-center gap-2 text-primary">
@@ -146,19 +157,7 @@ export function WatermarkTool() {
       </Card>
 
       {/* Right Column: Output */}
-      <Card className={cn(
-        "bg-card/30 border-white/5 relative min-h-[500px] flex flex-col transition-all duration-500",
-        isPending && "watermark-glow"
-      )}>
-        {/* Loading Overlay */}
-        {isPending && (
-          <div className="absolute inset-0 z-10 bg-background/40 backdrop-blur-[2px] rounded-lg flex flex-col items-center justify-center pointer-events-none overflow-hidden">
-            <div className="absolute inset-x-0 h-24 bg-gradient-to-b from-transparent via-accent/20 to-transparent animate-scan"></div>
-            <Sparkles className="w-12 h-12 text-accent animate-pulse mb-4" />
-            <p className="text-accent font-medium tracking-widest text-sm uppercase">Processing</p>
-          </div>
-        )}
-
+      <Card className="bg-card/30 border-white/5 relative min-h-[500px] flex flex-col transition-all duration-500">
         <CardHeader className="pb-4">
           <div className="flex items-center justify-between">
             <div>
