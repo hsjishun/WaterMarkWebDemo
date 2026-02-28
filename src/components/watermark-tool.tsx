@@ -76,6 +76,10 @@ export function WatermarkTool() {
           isWatermarked: result.isWatermarked,
           message: result.message,
         });
+        toast({
+          title: "Analysis Complete",
+          description: `Detection score: ${result.confidenceScore}%`,
+        });
       } catch (error: any) {
         toast({
           title: "Detection Failed",
